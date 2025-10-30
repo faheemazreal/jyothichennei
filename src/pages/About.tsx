@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 
 const About = () => {
   return (
@@ -48,6 +49,7 @@ const About = () => {
         </div>
       </main>
       <Footer />
+      <WhatsAppFloat />
     </div>
   );
 };

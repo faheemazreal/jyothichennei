@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { fetchProductByHandle } from "@/lib/shopify";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { Button } from "@/components/ui/button";
 import { Loader2 } from "lucide-react";
 import { useState } from "react";
@@ -140,16 +141,29 @@ const ProductDetail = () => {
               <Button 
                 onClick={handleAddToCart}
                 size="lg"
-                className="w-full bg-accent hover:bg-accent/90"
+                className="w-full bg-accent hover:bg-accent/90 md:relative md:bottom-auto"
                 disabled={!selectedVariant?.availableForSale}
               >
                 {selectedVariant?.availableForSale ? 'Add to Cart' : 'Out of Stock'}
               </Button>
             </div>
           </div>
+
+          {/* Sticky Add to Cart for Mobile */}
+          <div className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-background border-t border-border p-4 shadow-elegant">
+            <Button 
+              onClick={handleAddToCart}
+              size="lg"
+              className="w-full bg-accent hover:bg-accent/90"
+              disabled={!selectedVariant?.availableForSale}
+            >
+              {selectedVariant?.availableForSale ? 'Add to Cart' : 'Out of Stock'}
+            </Button>
+          </div>
         </div>
       </main>
       <Footer />
+      <WhatsAppFloat />
     </div>
   );
 };

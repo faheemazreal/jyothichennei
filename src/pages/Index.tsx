@@ -4,6 +4,7 @@ import { Collections } from "@/components/Collections";
 import { ProductGrid } from "@/components/ProductGrid";
 import { Newsletter } from "@/components/Newsletter";
 import { Footer } from "@/components/Footer";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 
 const Index = () => {
   return (
@@ -36,6 +37,7 @@ const Index = () => {
         <Newsletter />
       </main>
       <Footer />
+      <WhatsAppFloat />
     </div>
   );
 };

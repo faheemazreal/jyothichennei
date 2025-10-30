@@ -48,8 +48,18 @@ export const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link to="/policies" className="text-sm text-muted-foreground hover:text-accent transition-smooth">
-                  Policies
+                <Link to="/size-chart" className="text-sm text-muted-foreground hover:text-accent transition-smooth">
+                  Size Chart
+                </Link>
+              </li>
+              <li>
+                <Link to="/privacy-policy" className="text-sm text-muted-foreground hover:text-accent transition-smooth">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/return-policy" className="text-sm text-muted-foreground hover:text-accent transition-smooth">
+                  Return Policy
                 </Link>
               </li>
             </ul>
