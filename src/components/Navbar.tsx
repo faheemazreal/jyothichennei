@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { ShoppingBag } from "lucide-react";
 import { CartDrawer } from "./CartDrawer";
+import logo from "@/assets/jyothi-logo.png";
 
 export const Navbar = () => {
   return (
@@ -8,21 +8,27 @@ export const Navbar = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           <Link to="/" className="flex items-center space-x-2">
-            <ShoppingBag className="h-6 w-6 text-accent" />
-            <span className="text-xl font-playfair font-semibold tracking-wide">
-              Jyothi Textiles
-            </span>
+            <img src={logo} alt="Jyothi Textiles" className="h-10 w-auto" />
           </Link>
 
           <div className="hidden md:flex items-center space-x-8">
             <Link to="/shop" className="text-sm hover:text-accent transition-smooth">
-              Shop
+              All Collections
             </Link>
-            <Link to="/collections/women" className="text-sm hover:text-accent transition-smooth">
-              Women
+            <Link to="/collections/sarees" className="text-sm hover:text-accent transition-smooth">
+              Sarees
             </Link>
-            <Link to="/collections/men" className="text-sm hover:text-accent transition-smooth">
-              Men
+            <Link to="/collections/salwar-kameez" className="text-sm hover:text-accent transition-smooth">
+              Salwar Kameez
+            </Link>
+            <Link to="/collections/lehenga" className="text-sm hover:text-accent transition-smooth">
+              Lehenga
+            </Link>
+            <Link to="/collections/palazzo-sets" className="text-sm hover:text-accent transition-smooth">
+              Palazzo Sets
+            </Link>
+            <Link to="/collections/kurtis" className="text-sm hover:text-accent transition-smooth">
+              Kurtis
             </Link>
             <Link to="/about" className="text-sm hover:text-accent transition-smooth">
               About

@@ -4,6 +4,7 @@ import { fetchProductByHandle } from "@/lib/shopify";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { ProductReviews } from "@/components/ProductReviews";
 import { Button } from "@/components/ui/button";
 import { Loader2 } from "lucide-react";
 import { useState } from "react";
@@ -159,6 +160,11 @@ const ProductDetail = () => {
             >
               {selectedVariant?.availableForSale ? 'Add to Cart' : 'Out of Stock'}
             </Button>
+          </div>
+
+          {/* Product Reviews Section */}
+          <div className="max-w-6xl mx-auto mt-16">
+            <ProductReviews productId={product.id} />
           </div>
         </div>
       </main>
