@@ -1,9 +1,9 @@
 import { toast } from "sonner";
 
 export const SHOPIFY_API_VERSION = '2025-07';
-export const SHOPIFY_STORE_PERMANENT_DOMAIN = 'chennai-craft-elegance-4pqix.myshopify.com';
+export const SHOPIFY_STORE_PERMANENT_DOMAIN = 'jyothiindia-33410-4y8et.myshopify.com';
 export const SHOPIFY_STOREFRONT_URL = `https://${SHOPIFY_STORE_PERMANENT_DOMAIN}/api/${SHOPIFY_API_VERSION}/graphql.json`;
-export const SHOPIFY_STOREFRONT_TOKEN = '5a66c8150231c67dd149e3419cd30bc2';
+export const SHOPIFY_STOREFRONT_TOKEN = 'b09e77bc1f02b1e75a9a791da9a7af5b';
 
 export interface ShopifyProduct {
   node: {
@@ -186,4 +186,57 @@ const PRODUCT_BY_HANDLE_QUERY = `
 export async function fetchProductByHandle(handle: string) {
   const data = await storefrontApiRequest(PRODUCT_BY_HANDLE_QUERY, { handle });
   return data?.data?.product;
+}
+
+// Cart checkout mutation
+const CART_CREATE_MUTATION = `
+  mutation cartCreate($input: CartInput!) {
+    cartCreate(input: $input) {
+      cart {
+        id
+        checkoutUrl
+        totalQuantity
+        cost {
+          totalAmount {
+            amount
+            currencyCode
+          }
+        }
+      }
+      userErrors {
+        field
+        message
+      }
+    }
+  }
+`;
+
+export async function createStorefrontCheckout(items: any[]): Promise<string> {
+  try {
+    const lines = items.map(item => ({
+      quantity: item.quantity,
+      merchandiseId: item.variantId,
+    }));
+
+    const cartData = await storefrontApiRequest(CART_CREATE_MUTATION, {
+      input: { lines },
+    });
+
+    if (cartData.data.cartCreate.userErrors.length > 0) {
+      throw new Error(`Cart creation failed: ${cartData.data.cartCreate.userErrors.map((e: any) => e.message).join(', ')}`);
+    }
+
+    const cart = cartData.data.cartCreate.cart;
+    
+    if (!cart.checkoutUrl) {
+      throw new Error('No checkout URL returned from Shopify');
+    }
+
+    const url = new URL(cart.checkoutUrl);
+    url.searchParams.set('channel', 'online_store');
+    return url.toString();
+  } catch (error) {
+    console.error('Error creating storefront checkout:', error);
+    throw error;
+  }
 }
